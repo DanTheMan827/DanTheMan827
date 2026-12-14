@@ -1,0 +1,14 @@
+name: Check Minecraft Bedrock Protocol
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '0 0 * * *' # Runs at midnight
+
+jobs:
+  dispatch:
+    uses: ./.github/workflows/dispatch-workflow.yml
+    with:
+      repository: DanTheMan827/BedrockLAN
+      workflow: protocol-check.yml
+    secrets: inherit
